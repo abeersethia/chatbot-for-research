@@ -1,0 +1,5 @@
+pymupdf
+huggingface-hub
+python-dotenv
+pinecone
+streamlit
