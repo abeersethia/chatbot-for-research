@@ -5,6 +5,7 @@ import unicodedata
 from typing import List, Dict, Tuple, Optional
 from pinecone import Pinecone, ServerlessSpec
 import paths  # noqa: F401 - loads environment variables from project root
+from embedding_generator import is_valid_embedding
 
 
 def sanitize_id(text: str) -> str:
@@ -146,6 +147,12 @@ class PineconeVectorStore:
                     embedding_list = embedding.tolist()
                 else:
                     embedding_list = list(embedding)
+
+                if not is_valid_embedding(embedding_list):
+                    raise ValueError(
+                        f"Invalid embedding for vector '{vector_id}'. "
+                        "Embeddings must contain at least one non-zero value."
+                    )
                 
                 # Prepare metadata (keep original names)
                 metadata = {
